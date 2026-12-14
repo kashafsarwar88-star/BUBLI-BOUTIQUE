@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUBLI BOUTIQUE | Official Store</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        body { background: #fff; color: #111; }
+        .promo-bar { background: #000; color: #fff; text-align: center; font-size: 11px; letter-spacing: 2px; padding: 9px 12px; }
+        header { position: sticky; top: 0; background: #fff; z-index: 100; border-bottom: 1px solid #eee; }
+        .header-main { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; gap: 16px; flex-wrap: wrap; }
+        .search-box input { border: 1px solid #ccc; padding: 8px 12px; width: 260px; font-size: 12px; outline: none; }
+        .logo { text-align: center; cursor: pointer; }
+        .logo h1 { font-size: 34px; letter-spacing: 2px; font-weight: 800; line-height:1.1; }
+        .logo span { font-size: 11px; letter-spacing: 4px; color: #555; display: block; margin-top: 4px; }
+        .header-actions { display: flex; gap: 12px; }
+        .header-actions button { background: #fff; color: #000;border: 1px solid #111; padding: 8px 14px; font-size: 11px; font-weight:600; letter-spacing: 1.5px; cursor: pointer; }
+        .header-actions button:hover { background: #111; color: #fff; }
+        nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px 28px; padding: 14px 36px; border-top: 1px solid #f2f2f2; background: #fafafa; }
+        nav a { font-size: 12px; font-weight:600; letter-spacing: 1.5px; cursor: pointer; color: #111; text-decoration: none; padding: 3px 0; }
+        nav a:hover { border-bottom: 1px solid #111; }
+        nav a.sale-link { color: #d90429; font-weight: 700; }
+        .hero { position: relative; height: 360px; background: #f4f1ea; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65); }
+        .hero-overlay { position: relative; z-index: 2; color: #fff; padding: 20px; max-width: 650px; }
+        .hero-overlay span { font-size: 11px; letter-spacing: 3px; }
+        .hero-overlay h2 { font-size: 32px; letter-spacing: 4px; margin: 10px 0; }
+        .hero-overlay p { font-size: 13px; margin-bottom: 18px; }
+        .btn-white { background: #fff; color: #000; border: none; padding: 11px 24px; font-size: 11px; letter-spacing: 2px; cursor: pointer; font-weight: 600; }
+        .section { padding: 40px 24px; max-width: 1320px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 28px; }
+        .section-title h2 { font-size: 20px; letter-spacing: 3px; text-transform: uppercase; }
+        .section-title p { font-size: 12px; color: #777; margin-top: 6px; }
+        .category-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; }
+        .cat-item { text-align: center; cursor: pointer; width: 145px; }
+        .cat-item img { width: 135px; height: 135px; border-radius: 50%; object-fit: cover; border: 2px solid #e5e5e5; background: #f4f1ea; transition: 0.2s; }
+        .cat-item.active img, .cat-item:hover img { border-color: #111; transform: scale(1.04); }
+        .cat-item p { font-size: 11px; letter-spacing: 1.5px; margin-top: 10px; font-weight: 600; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
+        .product-card { border: 1px solid #eee; background: #fff; position: relative; display: flex; flex-direction: column; transition: 0.2s; }
+        .product-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+        .product-card img { width: 100%; height: 300px; object-fit: cover; background: #f4f1ea; display: block; }
+        .badge { position: absolute; top: 10px; left: 10px; background: #111; color: #fff; font-size: 9px; letter-spacing: 1.5px; padding: 4px 8px; }
+        .badge.sale { background: #d90429; }
+        .wishlist-btn { position: absolute; top: 8px; right: 10px; background: rgba(255,255,255,0.85); border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 15px; color: #777; }
+        .wishlist-btn.liked { color: #d90429; }
+        .product-info { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .product-info h3 { font-size: 13px; font-weight: 500; line-height: 1.4; }
+        .price { font-size: 13px; font-weight: 700; }
+        .old-price { text-decoration: line-through; color: #888; font-weight: 400; margin-left: 6px; font-size: 12px; }
+        .sizes { display: flex; flex-wrap: wrap; gap: 5px; }
+        .size-btn { border: 1px solid #ccc; background: #fff; padding: 4px 8px; font-size: 10px; cursor: pointer; }
+        .size-btn.selected { background: #111; color: #fff; border-color: #111; }
+        .add-btn { margin-top: auto; background: #fff; color: #111; border: 1px solid #111; padding: 10px; font-size: 11px; letter-spacing: 1.5px;font-weight:600; cursor: pointer; transition:0.2s; }
+        .add-btn:hover { background: #111; color: #fff; }
+        .load-more-wrap { text-align: center; margin-top: 32px; }
+        .load-more-btn { background: #111; color: #fff; border: none; padding: 12px 32px; font-size: 11px; letter-spacing: 2px; cursor: pointer; }
+        #about-view { display: none; padding: 50px 24px; max-width: 850px; margin: 0 auto; text-align: center; line-height: 1.8; }
+        #about-view img { width: 100%; max-height: 340px; object-fit: cover; margin: 20px 0; background: #f4f1ea; }
+        #about-view p { font-size: 14px; color: #444; margin-bottom: 14px; }
+        .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; }
+        .cart-drawer { position: fixed; top: 0; right: -380px; width: 360px; max-width: 92vw; height: 100vh; background: #fff; z-index: 201; transition: 0.3s; display: flex; flex-direction: column; box-shadow: -4px 0 20px rgba(0,0,0,0.15); }
+        .cart-drawer.open { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid #eee; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; }
+        .cart-item { display: flex; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #f0f0f0; font-size: 12px; }
+        .cart-item img { width: 56px; height: 70px; object-fit: cover; background: #f4f1ea; }
+        .cart-footer { padding: 18px 20px; border-top: 1px solid #eee; }
+        .checkout-btn { width: 100%; margin-top: 12px; background: #111; color: #fff; border: none; padding: 12px; font-size: 11px; letter-spacing: 2px; cursor: pointer; }
+        footer { background: #fff; color: #111; padding: 48px 24px 24px; margin-top: 50px; font-size: 14px; border-top:1px solid #e5e5e5;  }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+        footer h4 { color: #000; font-weight:800; letter-spacing: 2px; font-size: 15px; margin-bottom: 14px; }
+        footer ul { list-style: none; line-height: 2.1; }
+        footer a { color: #444; text-decoration: none; cursor: pointer; }
+        footer a:hover { color: #000; text-decoration:nunderline; }
+        .copyright { text-align: center; border-top: 1px solid #e5e5e5; margin-top: 32px; padding-top: 18px; font-size: 13px; color: #555; }
+    </style>
+</head>
+<body>
+
+    <div class="promo-bar">FLAT 20% OFF ON SEASONAL FAVORITES &nbsp;|&nbsp; FREE DELIVERY ON ORDERS OVER PKR 15,000</div>
+
+    <header>
+        <div class="header-main">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search 420+ items by name or code..." onkeyup="filterProducts()">
+            </div>
+            <div class="logo" onclick="showStore()">
+                <h1>BUBLI BOUTIQUE</h1>
+                <span>BY IDEAS &amp; TEXTILES</span>
+            </div>
+            <div class="header-actions">
+                <button onclick="showAbout()">ABOUT US</button>
+                <button onclick="toggleCart()">CART (<span id="cartCount">0</span>)</button>
+            </div>
+        </div>
+        <nav>
+            <a class="sale-link" onclick="filterByCategory('sale')">FLAT 20% SALE (20)</a>
+            <a onclick="filterByCategory('all')">ALL ITEMS (420)</a>
+            <a onclick="filterByCategory('unstitched')">UNSTITCHED (60)</a>
+            <a onclick="filterByCategory('pret')">READY TO WEAR (30)</a>
+            <a onclick="filterByCategory('festive')">LUXURY FORMALS (30)</a>
+            <a onclick="filterByCategory('jersey')">JERSEY &amp; COAT (30)</a>
+            <a onclick="filterByCategory('bedsheets')">BEDSHEETS (20)</a>
+            <a onclick="filterByCategory('stolers')">STOLERS (30)</a>
+            <a onclick="filterByCategory('jewelry')">JEWELRY (50)</a>
+            <a onclick="filterByCategory('hair')">HAIR ACCESSORIES (50)</a>
+            <a onclick="filterByCategory('other')">OTHER ITEMS (100)</a>
+            <a onclick="showAbout()">CONTACT</a>
+        </nav>
+    </header>
+
+    <main id="store-view">
+        <section class="hero">
+            <img src="banner.jpg" alt="Bubli Boutique Collection" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1400&q=80'">
+            <div class="hero-overlay">
+                <span>WINTER COLLECTION '26</span>
+                <h2>THE SIGNATURE WINTER &amp; PRET EDIT</h2>
+                <p>Warm embroidered khaddar, luxury marina, karandi & pashmina shalwar collections </p> 
+                <button class="btn-white" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">SHOP NOW</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-title"><h2>Shop By Category</h2></div>
+            <div class="category-row">
+                <div class="cat-item active" onclick="filterByCategory('all', this)">
+                    <img src="cat1.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=300&q=80'">
+                    <p>ALL ARRIVALS</p>
+                </div>
+                <div class="cat-item" onclick="filterByCategory('unstitched', this)">
+                    <img src="cat2.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=300&q=80'">
+                    <p>UNSTITCHED</p>
+                </div>
+                <div class="cat-item" onclick="filterByCategory('pret', this)">
+                    <img src="cat3.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=300&q=80'">
+                    <p>READY TO WEAR</p>
+                </div>
+                <div class="cat-item" onclick="filterByCategory('festive', this)">
+                    <img src="cat4.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=300&q=80'">
+                    <p>LUXURY FORMALS</p>
+                </div>
+                <div class="cat-item" onclick="filterByCategory('jersey', this)">
+                    <img src="cat5.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=300&q=80'">
+                    <p>JERSEY &amp; COATS</p>
+                </div>
+                <div class="cat-item" onclick="filterByCategory('bedsheets', this)">
+                    <img src="cat6.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=300&q=80'">
+                    <p>BEDSHEETS</p>
+                </div>
+                <div class="cat-item" onclick="filterByCategory('stolers', this)">
+                    <img src="cat7.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=300&q=80'">
+                    <p>STOLERS</p>
+                </div>
+                <div class="cat-item" onclick="filterByCategory('jewelry', this)">
+                    <img src="cat8.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=300&q=80'">
+                    <p>JEWELRY</p>
+                </div>
+                <div class="cat-item" onclick="filterByCategory('hair', this)">
+                    <img src="cat9.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=300&q=80'">
+                    <p>HAIR ACCESSORIES</p>
+                </div>
+                <div class="cat-item" onclick="filterByCategory('other', this)">
+                    <img src="cat10.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=300&q=80'">
+                    <p>OTHER ITEMS</p>
+                </div>
+                <div class="cat-item" onclick="filterByCategory('sale', this)">
+                    <img src="cat11.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=300&q=80'">
+                    <p style="color:#d90429;">FLAT 20% SALE</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="catalog">
+            <div class="section-title">
+                <h2 id="catalogHeading">All Arrivals &amp; Trending Now</h2>
+                <p id="itemCounterText">Showing 52 of 420 items</p>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+            <div class="load-more-wrap" id="loadMoreWrap">
+                <button class="load-more-btn" onclick="loadMoreItems()">LOAD MORE ITEMS</button>
+            </div>
+        </section>
+    </main>
+
+    <section id="about-view">
+        <span style="font-size:11px; letter-spacing:3px; color:#777;">OUR HERITAGE &amp; CRAFT</span>
+        <h1 style="font-size:28px; letter-spacing:4px; margin:10px 0;">ABOUT BUBLI BOUTIQUE</h1>
+        <img src="boutique.jpg" alt="Bubli Boutique" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80'">
+        <p><strong>Bubli Boutique</strong> blends traditional Pakistani textile craftsmanship with modern silhouettes. From high-thread-count summer lawn to richly embroidered festive chiffons, every outfit is crafted for effortless comfort and timeless grace.</p>
+        <p><b>WhatsApp &amp; Orders:</b> +92-306-7095935 &nbsp;|&nbsp; <b>Email:</b> care@bubliboutique.pk<br><b>Delivery:</b> Nationwide Cash on Delivery &nbsp;|&nbsp; 7-Day Easy Exchange</p>
+        <button class="btn-white" style="background:#000; color:#fff; margin-top:15px;" onclick="showStore()">&larr; BACK TO STORE</button>
+    </section>
+
+    <div class="drawer-backdrop" id="backdrop" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <strong style="letter-spacing:2px; font-size:13px;">SHOPPING CART</strong>
+            <button onclick="toggleCart()" style="background:none; border:none; font-size:18px; cursor:pointer;">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p style="color:#777; font-size:13px; text-align:center; margin-top:40px;">Your shopping cart is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;">
+                <span>SUBTOTAL</span>
+                <span>PKR <span id="cartTotal">0</span></span>
+            </div>
+            <button class="checkout-btn" onclick="checkoutOrder()">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>ABOUT BUBLI BOUTIQUE</h4>
+                <p style="line-height:1.9; color:#222;">Premium unstitched winter khaddar & marina, luxury wedding formals, and contemporary ready-to-wear fashion crafted for modern elegance.</p>
+            </div>
+            <div>
+                <h4>CUSTOMER CARE</h4>
+                <ul>
+                    <li><a onclick="showAbout()"><b>Contact Us: </b> +92-306-7095935</a></li>
+                    <li><a onclick="showAbout()">Shipping &amp; Delivery</a></li>
+                    <li><a onclick="showAbout()">Return &amp; Exchange</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>COLLECTIONS</h4>
+                <ul>
+                    <li><a onclick="filterByCategory('unstitched')">Unstitched Lawn (60)</a></li>
+                    <li><a onclick="filterByCategory('pret')">Ready to Wear (30)</a></li>
+                    <li><a onclick="filterByCategory('festive')">Luxury Formals (30)</a></li>
+                    <li><a onclick="filterByCategory('jersey')">Jersey &amp; Coat (30)</a></li>
+                    <li><a onclick="filterByCategory('bedsheets')">Bedsheets Collection (20)</a></li>
+                    <li><a onclick="filterByCategory('stolers')">Stolers (30)</a></li>
+                    <li><a onclick="filterByCategory('jewelry')">Jewelry (50)</a></li>
+                    <li><a onclick="filterByCategory('hair')">Hair Accessories (50)</a></li>
+                    <li><a onclick="filterByCategory('other')">Other Items (100)</a></li>
+                    <li><a onclick="filterByCategory('sale')">Flat 20% Sale (20)</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>GET IN TOUCH</h4>
+                <p style="line-height:1.9; color:#111; font-weight:500;"><b>Phone:</b> +92-306-7095935<br><b>Email:</b> care@bubliboutique.pk<br><b>Hours:</b> Sun to Sat (9 AM - 9 PM)</p>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 Bubli Boutique. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        const IMAGE_EXTENSION = ".jpg";
+        const UNSTITCHED_COUNT = 60;
+        const PRET_COUNT = 30;
+        const LUXURY_COUNT = 30;
+        const JERSEY_COUNT = 30;
+        const BEDSHEET_COUNT = 20;
+        const STOLER_COUNT = 30;
+        const JEWELRY_COUNT = 50;
+        const HAIR_COUNT = 50;
+        const OTHER_COUNT = 100;
+        const SALE_COUNT = 20;
+
+        const customDetails = {
+            "unstitched1": { name: "3PC Embroidered Royal Lawn BL-101", price: 4990 },
+            "unstitched2": { name: "3PC Digital Printed Chiffon Dupatta BL-102", price: 4450 },
+            "pret1": { name: "2PC Printed Cambric Co-Ord Set BP-201", price: 3750 },
+            "luxury1": { name: "3PC Zari Embroidered Chiffon Formal BF-301", price: 8990 },
+            "jersey1": { name: "Winter Wool Blend Jersey & Coat BJ-501", price: 4200 },
+            "bedsheet1": { name: "King Size Cotton Printed Bedsheet BB-601", price: 3200 },
+            "stoler1": { name: "Digital Printed Chiffon Stoler BS-701", price: 1250 },
+            "jewelry1": { name: "Gold Plated Kundan Jhumka Set BJ-801", price: 1850 },
+            "hair1": { name: "Pearl Bridal Hair Pin Set BH-901", price: 850 },
+            "other1": { name: "Embroidered Boutique Clutch BO-1001", price: 1650 },
+            "sale1": { name: "3PC Festive Jacquard Suit BS-401", price: 3490, oldPrice: 4990 }
+        };
+
+        const products = [];
+        let nextId = 1;
+
+        function addCategoryItems(count, prefix, category, getBadge, getName, getPrice, sizes, fallback, isSale = false) {
+            for (let i = 1; i <= count; i++) {
+                const key = prefix + i;
+                const custom = customDetails[key];
+                const orig = isSale ? (custom && custom.oldPrice ? custom.oldPrice : 4990 + ((i % 5) * 400)) : null;
+                const price = custom ? custom.price : (isSale ? Math.round(orig * 0.80) : getPrice(i));
+                products.push({
+                    id: nextId++,
+                    category: category,
+                    badge: getBadge(i),
+                    isSale: isSale,
+                    name: custom ? custom.name : getName(i),
+                    price: price,
+                    oldPrice: orig,
+                    sizes: sizes,
+                    img: key + IMAGE_EXTENSION,
+                    fallback: fallback
+                });
+            }
+        }
+
+        addCategoryItems(UNSTITCHED_COUNT, "unstitched", "unstitched", i => i <= 8 ? "NEW" : "UNSTITCHED", i => `3PC Embroidered Lawn Unstitched Suit BL-${100 + i}`, i => 4500 + ((i % 6) * 250), ["UNSTITCHED"], "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80");
+        addCategoryItems(PRET_COUNT, "pret", "pret", i => i <= 6 ? "NEW" : "PRET", i => `2PC Stitched Cambric Pret Co-Ord BP-${200 + i}`, i => 3650 + ((i % 5) * 300), ["XS", "S", "M", "L"], "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80");
+        addCategoryItems(LUXURY_COUNT, "luxury", "festive", () => "LUXURY", i => `3PC Heavy Zari & Organza Formal BF-${300 + i}`, i => 8490 + ((i % 7) * 500), ["S", "M", "L"], "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80");
+        addCategoryItems(JERSEY_COUNT, "jersey", "jersey", i => i <= 5 ? "NEW" : "WINTER", i => `Winter Jersey & Coat Design BJ-${500 + i}`, i => 3800 + ((i % 5) * 400), ["S", "M", "L", "XL"], "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80");
+        addCategoryItems(BEDSHEET_COUNT, "bedsheet", "bedsheets", i => i <= 5 ? "NEW" : "BEDDING", i => `Luxury Cotton Bedsheet Set BB-${600 + i}`, i => 3200 + ((i % 4) * 350), ["SINGLE", "DOUBLE", "KING"], "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80");
+        addCategoryItems(STOLER_COUNT, "stoler", "stolers", i => i <= 5 ? "NEW" : "STOLER", i => `Printed Chiffon & Silk Stoler BS-${700 + i}`, i => 1100 + ((i % 5) * 150), ["STANDARD"], "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=600&q=80");
+        addCategoryItems(JEWELRY_COUNT, "jewelry", "jewelry", i => i <= 5 ? "NEW" : "JEWELRY", i => `Traditional Festive Jewelry Set BJ-${800 + i}`, i => 1500 + ((i % 5) * 250), ["STANDARD"], "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80");
+        addCategoryItems(HAIR_COUNT, "hair", "hair", i => i <= 5 ? "NEW" : "ACCESSORY", i => `Designer Hair Claw & Pin Set BH-${900 + i}`, i => 650 + ((i % 5) * 150), ["STANDARD"], "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80");
+        addCategoryItems(OTHER_COUNT, "other", "other", i => i <= 5 ? "NEW" : "FEATURED", i => `Boutique Special Item BO-${1000 + i}`, i => 1200 + ((i % 5) * 200), ["STANDARD"], "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80");
+        addCategoryItems(SALE_COUNT, "sale", "sale", () => "FLAT 20% OFF", i => `Season Special Embroidered Suit BS-${400 + i}`, () => 3990, ["S", "M", "L", "UNSTITCHED"], "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80", true);
+
+        let cart = [];
+        let selectedSizes = {};
+        products.forEach(p => { selectedSizes[p.id] = p.sizes.includes("M") ? "M" : p.sizes[0]; });
+
+        let activeCategory = "all";
+        let visibleLimit = 52;
+
+        function renderProducts() {
+            const query = document.getElementById("searchInput").value.toLowerCase();
+            const grid = document.getElementById("productGrid");
+            grid.innerHTML = "";
+
+            const filtered = products.filter(p => {
+                const matchesCat = activeCategory === "all" || (activeCategory === "sale" && p.isSale) || p.category === activeCategory;
+                const matchesSearch = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            const itemsToShow = filtered.slice(0, visibleLimit);
+            document.getElementById("itemCounterText").innerText = `Showing ${itemsToShow.length} of ${filtered.length} items`;
+            document.getElementById("loadMoreWrap").style.display = itemsToShow.length < filtered.length ? "block" : "none";
+
+            itemsToShow.forEach(p => {
+                const sizesHTML = p.sizes.map(sz =>
+                    `<button class="size-btn ${selectedSizes[p.id] === sz ? 'selected' : ''}" onclick="selectSize(${p.id}, '${sz}')">${sz}</button>`
+                ).join("");
+
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <span class="badge ${p.isSale ? 'sale' : ''}">${p.badge}</span>
+                        <button class="wishlist-btn" onclick="this.classList.toggle('liked')">&hearts;</button>
+                        <img src="${p.img}" alt="${p.name}" onerror="this.onerror=null; this.src='${p.fallback}';">
+                        <div class="product-info">
+                            <h3>${p.name}</h3>
+                            <div class="price">PKR ${p.price.toLocaleString()} ${p.oldPrice ? `<span class="old-price">PKR ${p.oldPrice.toLocaleString()}</span>` : ''}</div>
+                            <div class="sizes">${sizesHTML}</div>
+                            <button class="add-btn" onclick="addToCart(${p.id})">ADD TO CART</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function loadMoreItems() {
+            visibleLimit += 52;
+            renderProducts();
+        }
+
+        function selectSize(id, size) {
+            selectedSizes[id] = size;
+            renderProducts();
+        }
+
+        function filterByCategory(cat, el) {
+            showStore();
+            activeCategory = cat;
+            visibleLimit = 52;
+            document.querySelectorAll(".cat-item").forEach(item => item.classList.remove("active"));
+            if (el) el.classList.add("active");
+
+            const titles = {
+                all: "All Arrivals & Trending Now",
+                unstitched: "Unstitched Lawn Collection (60 Designs)",
+                pret: "Ready-to-Wear Pret (30 Designs)",
+                festive: "Luxury Wedding Formals (30 Designs)",
+                jersey: "Winter Jersey & Coat Collection (30 Designs)",
+                bedsheets: "Luxury & Cotton Bedsheets (20 Designs)",
+                stolers: "Printed & Festive Stolers (30 Designs)",
+                jewelry: "Traditional & Festive Jewelry (50 Designs)",
+                hair: "Designer Hair Accessories (50 Designs)",
+                other: "Boutique Other Items & Essentials (100 Designs)",
+                sale: "Flat 20% Off Sale Collection (20 Designs)"
+            };
+            document.getElementById("catalogHeading").innerText = titles[cat] || "Trending Now";
+            document.getElementById("catalog").scrollIntoView({ behavior: "auto" });
+            renderProducts();
+        }
+
+        function filterProducts() {
+            showStore();
+            visibleLimit = 52;
+            renderProducts();
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const size = selectedSizes[id];
+            const existing = cart.find(item => item.id === id && item.size === size);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, size, qty: 1 });
+            }
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById("cartCount").innerText = count;
+            document.getElementById("cartTotal").innerText = total.toLocaleString();
+
+            const container = document.getElementById("cartItems");
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="color:#777; font-size:13px; text-align:center; margin-top:40px;">Your shopping cart is currently empty.</p>`;
+                return;
+            }
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item">
+                    <img src="${item.img}" onerror="this.onerror=null;this.src='${item.fallback}';">
+                    <div style="flex:1;">
+                        <strong>${item.name}</strong>
+                        <p style="color:#777; margin:4px 0;">Size: ${item.size} | Qty: ${item.qty}</p>
+                        <p style="font-weight:700;">PKR ${(item.price * item.qty).toLocaleString()}</p>
+                        <button onclick="removeFromCart(${idx})" style="background:none; border:none; color:#d90429; font-size:11px; cursor:pointer; margin-top:4px;">Remove</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function toggleCart(forceOpen) {
+            const drawer = document.getElementById("cartDrawer");
+            const backdrop = document.getElementById("backdrop");
+            if (forceOpen === true || !drawer.classList.contains("open")) {
+                drawer.classList.add("open");
+                backdrop.style.display = "block";
+            } else {
+                drawer.classList.remove("open");
+                backdrop.style.display = "none";
+            }
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) {
+                alert("Your shopping cart is empty! Please add an item first.");
+                return;
+            }
+            alert("Thank you for shopping at Bubli Boutique! Your Cash on Delivery order has been placed.");
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        function showAbout() {
+            document.getElementById("store-view").style.display = "none";
+            document.getElementById("about-view").style.display = "block";
+            window.scrollTo(0, 0);
+        }
+
+        function showStore() {
+            document.getElementById("about-view").style.display = "none";
+            document.getElementById("store-view").style.display = "block";
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
